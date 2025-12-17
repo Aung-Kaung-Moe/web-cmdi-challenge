@@ -1,0 +1,117 @@
+:root{
+  --bg:#0b1020;
+  --text:rgba(255,255,255,0.92);
+  --muted:rgba(255,255,255,0.65);
+  --border:rgba(255,255,255,0.14);
+  --accent:rgba(120,80,255,0.60);
+  --shadow:0 18px 55px rgba(0,0,0,0.55);
+}
+
+*{ box-sizing:border-box; }
+
+body{
+  margin:0;
+  min-height:100vh;
+  display:grid;
+  place-items:center;
+  padding:24px;
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;
+  color:var(--text);
+  background:
+    radial-gradient(1200px 700px at 20% 20%, rgba(120,80,255,.22), transparent 60%),
+    radial-gradient(900px 500px at 85% 30%, rgba(0,220,255,.14), transparent 55%),
+    radial-gradient(900px 600px at 50% 90%, rgba(0,255,170,.10), transparent 60%),
+    var(--bg);
+}
+
+.wrap{
+  width:min(980px, 100%);
+  display:grid;
+  gap:16px;
+  justify-items:center;
+}
+
+h1{
+  margin:0;
+  font-size:44px;
+  font-weight:900;
+  letter-spacing:.3px;
+}
+
+.cmd-form{
+  width:100%;
+  display:flex;
+  gap:14px;
+}
+
+input[type="text"]{
+  flex:1;
+  padding:18px 20px;
+  border-radius:18px;
+  border:1px solid var(--border);
+  background:rgba(0,0,0,0.22);
+  color:var(--text);
+  outline:none;
+  font-size:16px;
+  box-shadow:var(--shadow);
+  transition:border-color .15s, transform .12s;
+}
+
+input[type="text"]::placeholder{ color:var(--muted); }
+
+input[type="text"]:focus{
+  border-color:var(--accent);
+  transform:translateY(-1px);
+}
+
+button{
+  padding:0 28px;
+  border-radius:18px;
+  border:1px solid var(--accent);
+  background:rgba(120,80,255,0.18);
+  color:var(--text);
+  font-size:16px;
+  font-weight:900;
+  cursor:pointer;
+  box-shadow:var(--shadow);
+  transition:transform .12s, background .15s;
+}
+
+button:hover{
+  background:rgba(120,80,255,0.28);
+  transform:translateY(-1px);
+}
+
+button:active{ transform:translateY(0); }
+
+.output{
+  width:100%;
+  margin:0;
+  min-height:220px;
+  padding:16px;
+  border-radius:18px;
+  border:1px solid var(--border);
+  background:rgba(0,0,0,0.22);
+  box-shadow:var(--shadow);
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:14px;
+  white-space:pre-wrap;
+  color:rgba(255,255,255,0.86);
+}
+
+/* 🔴 blocked output in red */
+.output.blocked {
+  color: #ff4d6d;
+  text-shadow: 0 0 8px rgba(255, 77, 109, 0.35);
+}
+
+.status{
+  width:100%;
+  color:var(--muted);
+  font-size:13px;
+}
+
+@media (max-width: 620px){
+  .cmd-form{ flex-direction:column; }
+  button{ min-height:52px; }
+}
